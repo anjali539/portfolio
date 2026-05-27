@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Board</title>
+    <link rel="stylesheet" href="job-board.css">
+</head>
+<body>
+    <header>
+        <h1>Job Board</h1>
+        <p>Find your next career opportunity</p>
+    </header>
+
+    <section id="filter">
+        <h2>Filter Jobs</h2>
+        <form id="filter-form">
+            <div class="filter-group">
+                <label for="keyword">Keyword:</label>
+                <input type="text" id="keyword" name="keyword" placeholder="e.g., Developer, Marketing">
+            </div>
+            <div class="filter-group">
+                <label for="location">Location:</label>
+                <input type="text" id="location" name="location" placeholder="e.g., New York, Remote">
+            </div>
+            <div class="filter-group">
+                <label for="category">Category:</label>
+                <select id="category" name="category">
+                    <option value="">All Categories</option>
+                    <option value="technology">Technology</option>
+                    <option value="marketing">Marketing</option>
+                    <option value="sales">Sales</option>
+                    <option value="finance">Finance</option>
+                    <option value="design">Design</option>
+                    </select>
+            </div>
+            <button type="submit">Apply Filters</button>
+            <button type="button" id="reset-filters">Reset Filters</button>
+        </form>
+    </section>
+
+    <section id="job-listings">
+        <h2>Job Listings</h2>
+        <div class="job-card">
+            <h3>Software Engineer</h3>
+            <p class="company">Tech Innovations Inc.</p>
+            <p class="location">San Francisco, CA</p>
+            <p class="description">We are looking for a talented software engineer to join our growing team. Experience with JavaScript, React, and Node.js is a plus.</p>
+            <p class="tags"><span>Technology</span> <span>Engineering</span> <span>JavaScript</span></p>
+            <a href="#" class="apply-button">Apply Now</a>
+        </div>
+
+        <div class="job-card">
+            <h3>Marketing Manager</h3>
+            <p class="company">Global Marketing Solutions</p>
+            <p class="location">New York, NY</p>
+            <p class="description">Seeking a creative and experienced marketing manager to lead our digital marketing efforts.</p>
+            <p class="tags"><span>Marketing</span> <span>Digital Marketing</span> <span>Management</span></p>
+            <a href="#" class="apply-button">Apply Now</a>
+        </div>
+
+        <div class="job-card">
+            <h3>Sales Representative</h3>
+            <p class="company">Acme Corp</p>
+            <p class="location">Chicago, IL</p>
+            <p class="description">Energetic and results-oriented sales representative needed to expand our client base.</p>
+            <p class="tags"><span>Sales</span> <span>Business Development</span> <span>Customer Service</span></p>
+            <a href="#" class="apply-button">Apply Now</a>
+        </div>
+
+        <div class="pagination">
+            <button disabled>&laquo; Previous</button>
+            <span>Page 1 of 5</span>
+            <button>Next &raquo;</button>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Job Board. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Basic JavaScript for filter functionality (you'll need more for real filtering)
+        document.getElementById('filter-form').addEventListener('submit', function(event) {
+            event.preventDefault();
+            const keyword = document.getElementById('keyword').value;
+            const location = document.getElementById('location').value;
+            const category = document.getElementById('category').value;
+
+            console.log('Filtering by:', { keyword, location, category });
+            // In a real application, you would use this data to filter the job listings
+            // (likely involving JavaScript to manipulate the DOM or fetch data).
+        });
+
+        document.getElementById('reset-filters').addEventListener('click', function() {
+            document.getElementById('filter-form').reset();
+            console.log('Filters reset');
+            // In a real application, you would also reset the displayed job listings.
+        });
+    </script>
+</body>
+</html>
